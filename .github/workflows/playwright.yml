@@ -19,6 +19,9 @@ jobs:
       - name: Install Project Dependencies
         run: npm ci
 
+      - name: Check Code Formatting
+        run: npm run format:check
+
       - name: Run Code Type-Checking
         run: npm run typecheck
 
