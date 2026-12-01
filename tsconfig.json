@@ -1,28 +1,30 @@
 {
   "compilerOptions": {
-    /* Target environment & Module Resolution */
     "target": "ES2022",
     "module": "NodeNext",
     "moduleResolution": "NodeNext",
-
-    /* Interoperability & Security */
     "esModuleInterop": true,
     "allowSyntheticDefaultImports": true,
     "forceConsistentCasingInFileNames": true,
-
-    /* Strict Type-Checking Rules */
     "strict": true,
-
-    /* Technical Constraint: Type-check only, do not emit JS files */
     "noEmit": true,
-
-    /* Environment Global Types */
     "types": ["node"],
-    "skipLibCheck": true
+    "skipLibCheck": true,
+
+    /* Default path configuration from Playwright */
+    "baseUrl": ".",
+    "paths": {
+      "@components/*": ["src/components/*"],
+      "@pages/*": ["src/pages/*"],
+      "@api/*": ["src/api/*"],
+      "@fixtures/*": ["src/fixtures/*"],
+      "@data/*": ["src/data/*"]
+    }
   },
   "include": [
     "playwright.config.ts",
-    "tests/**/*"
+    "tests/**/*",
+    "src/**/*"
   ],
   "exclude": [
     "node_modules"
