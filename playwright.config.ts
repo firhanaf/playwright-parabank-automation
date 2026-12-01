@@ -21,7 +21,9 @@ function getWorkersValue(): number | string {
 
     // Strict validation: Must be an integer and greater than 0
     if (!Number.isInteger(parsed) || parsed <= 0) {
-      console.warn(`[Playwright Config] Invalid WORKERS="${RAW_WORKERS}". Falling back to 1 worker.`);
+      console.warn(
+        `[Playwright Config] Invalid WORKERS="${RAW_WORKERS}". Falling back to 1 worker.`,
+      );
       return 1;
     }
     return parsed;
@@ -49,14 +51,10 @@ export default defineConfig({
 
   // --- Reporters Management ---
   reporter: IS_CI
-      ? [
+    ? [['list'], ['github'], ['html', { open: 'never' }]]
+    : [
         ['list'],
-        ['github'],
-        ['html', { open: 'never' }]
-      ]
-      : [
-        ['list'],
-        ['html', { open: 'never' }] // 'never' prevents the terminal from freezing due to the built-in HTML server
+        ['html', { open: 'never' }], // 'never' prevents the terminal from freezing due to the built-in HTML server
       ],
 
   // --- Global Actions Configuration ---
@@ -64,7 +62,7 @@ export default defineConfig({
     baseURL: process.env.BASE_URL || 'https://parabank.parasoft.com/parabank/',
 
     // Adjusted to 10s based on trace data (±2s load time) to establish a strict fail-fast rule for lagging servers
-    actionTimeout: 10000,        // Provides highly specific error logs at the exact failing locator line
+    actionTimeout: 10000, // Provides highly specific error logs at the exact failing locator line
     navigationTimeout: 10000,
 
     screenshot: 'only-on-failure',

@@ -21,12 +21,6 @@
       "@data/*": ["src/data/*"]
     }
   },
-  "include": [
-    "playwright.config.ts",
-    "tests/**/*",
-    "src/**/*"
-  ],
-  "exclude": [
-    "node_modules"
-  ]
+  "include": ["playwright.config.ts", "tests/**/*", "src/**/*"],
+  "exclude": ["node_modules"]
 }

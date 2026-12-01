@@ -1,20 +1,20 @@
-import { randomUUID } from "node:crypto"
+import { randomUUID } from 'node:crypto';
 
 export interface Address {
-  readonly street: string
-  readonly city: string
-  readonly state: string
-  readonly zipCode: string
+  readonly street: string;
+  readonly city: string;
+  readonly state: string;
+  readonly zipCode: string;
 }
 
 export interface User {
-  readonly firstName: string
-  readonly lastName: string
-  readonly address: Address
-  readonly phoneNumber?: string
-  readonly ssn: string
-  readonly username: string
-  readonly password: string
+  readonly firstName: string;
+  readonly lastName: string;
+  readonly address: Address;
+  readonly phoneNumber?: string;
+  readonly ssn: string;
+  readonly username: string;
+  readonly password: string;
 }
 
 export type UserOverrides = Partial<Omit<User, 'address'>> & {
@@ -40,7 +40,7 @@ function generateUsername(): string {
   const timestamp = Date.now().toString(36);
   const uniquePart = randomUUID().slice(0, 6);
 
-  return `${prefix}_${timestamp}_${uniquePart}`
+  return `${prefix}_${timestamp}_${uniquePart}`;
 }
 
 export function createUser(overrides: UserOverrides = {}): User {
@@ -50,7 +50,7 @@ export function createUser(overrides: UserOverrides = {}): User {
     ...overrides,
     address: {
       ...DEFAULT_USER.address,
-      ...overrides.address
-    }
-  }
+      ...overrides.address,
+    },
+  };
 }

@@ -22,7 +22,6 @@ test.describe('createUser', () => {
       state: defaultUser.address.state,
       zipCode: defaultUser.address.zipCode,
     });
-
   });
   test('overrides a top-level field only', () => {
     const defaultUser = createUser();
